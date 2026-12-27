@@ -10,7 +10,7 @@
 - [Proje 2 — Final dosyaları](./proje2/)
 - [Proje 1 — Vize arşivi](./proje1/README.md)
 
-## 1. Grup bilgileri
+## Grup
 
 | Üye | Öğrenci numarası |
 |---|---|
@@ -23,22 +23,52 @@
 - **Grup adı:** Grup 01
 - **Grup tipi:** 5 kişi; Bölüm 1–3 ile Ek Paket 1 ve Ek Paket 2
 - **İletişim sorumlusu:** Murat Gülşen — murat.gulsen@st.uskudar.edu.tr
-- **Sunum ve teslim:** Final: 14. hafta; kesin tarih STIX duyurusunda
 
-## 2. Proje 2 — Final (8 Aralık 2026 yönergesi)
+## Soru
 
+Müşteri özelliklerinden bankadan ayrılma riski ne ölçüde tahmin edilebilir ve elde tutma ekibinin önceliklendirme kararları için kümeleme, aykırı gözlem, alt grup ve açıklanabilirlik analizleri ne sağlar?
 
-Proje 1 içeriği [arşiv README dosyasında](./proje1/README.md) korunmuştur. Proje 2 için teslim yalnız GitHub üzerinden `proje2/` klasörüne yapılır; ayrıca STIX yüklemesi yoktur. Kesin tarih STIX duyurusundadır.
+## Veri
 
-### Çalıştırma
+| Alan | Açıklama |
+|---|---|
+| **Veri kümesi** | Bank Customer Churn (`Churn_Modelling.csv`) |
+| **Kaynak** | [Kaggle](https://www.kaggle.com/datasets/aakash50897/churn-modellingcsv) |
+| **Lisans** | Unknown (belirtilmemiş) |
+| **Boyut** | 10.000 × 14 |
+| **Hedef değişken** | `Exited`: 1 = ayrıldı, 0 = kaldı |
 
-1. [Proje 2 notebook](proje2/BIL545_Proje2_Grup01.ipynb) dosyasını Colab ile açın.
-2. Kaggle kaynağından `Churn_Modelling.csv` dosyasını indirin; veri depoda paylaşılmaz. Lisans bilgisi Proje 1 kaydında Unknown olarak belirtilmiştir.
-3. `proje1/` klasöründen [p1_hat.joblib](proje1/p1_hat.joblib) ve [p1_meta.json](proje1/p1_meta.json) dosyalarını alın. Yalnız güvenilir kendi model hattınızı yükleyin.
-4. Scikit-learn sürümü 1.6.1 olmalıdır. Gerekirse `%pip install scikit-learn==1.6.1` çalıştırıp çalışma zamanını yeniden başlatın.
-5. Üç dosyayı Colab `/content` dizinine yükleyin ve Çalışma zamanı → Tümünü çalıştır seçeneğini kullanın. Seed 42; 5 kat × 5 tekrar katmanlı çapraz doğrulama.
+**Verinin indirilmesi:** Veri depoda bulunmaz. Kaggle bağlantısından `Churn_Modelling.csv` dosyasını indirip Colab'a yükleyin.
 
-### Sonuç özeti
+## Depo yapısı
+
+```text
+.
+├── README.md
+├── proje1/
+│   ├── README.md
+│   ├── BIL545_Proje1_Grup01.ipynb
+│   ├── p1_hat.joblib
+│   ├── p1_meta.json
+│   ├── p1_model_tum_veri.joblib
+│   ├── p1_kural_kanit.csv
+│   └── alp_dogrulama.json
+└── proje2/
+    └── BIL545_Proje2_Grup01.ipynb
+```
+
+## Çalıştırma
+
+1. Defteri Colab'da açın: [Proje 2](https://colab.research.google.com/github/gulsenmurat/proje1/blob/main/proje2/BIL545_Proje2_Grup01.ipynb) · [Proje 1](https://colab.research.google.com/github/gulsenmurat/proje1/blob/main/proje1/BIL545_Proje1_Grup01.ipynb).
+2. Veri dosyasını yükleyin. Proje 2 için ayrıca [p1_hat.joblib](proje1/p1_hat.joblib) ve [p1_meta.json](proje1/p1_meta.json) dosyalarını `/content` dizinine yükleyin.
+3. Proje 2 için scikit-learn 1.6.1 kullanın; gerekirse `%pip install scikit-learn==1.6.1` çalıştırıp çalışma zamanını yeniden başlatın.
+4. **Çalışma Zamanı → Tümünü çalıştır.** Sürümler ilk hücrede yazdırılır.
+
+## Sonuç özeti
+
+### Proje 2 (final)
+
+**Proje 1'den düzeltilenler:** Eksiklik mekanizmaları, NumOfProducts için zamansal sızıntı duyarlılığı, Simpson yorumu ve 1-SE budama kuralı yeniden değerlendirilmiştir.
 
 | Deney | ROC AUC (ortalama ± SS) |
 |---|---|
@@ -48,24 +78,56 @@ Proje 1 içeriği [arşiv README dosyasında](./proje1/README.md) korunmuştur. 
 | Küme bilgisi eklenince | 0,8595 ± 0,0095 |
 | Küme başına model | 0,8529 ± 0,0103 |
 
-Kümeleme k=2; ARI 0,9914, siluet 0,1457. IF–LOF Spearman 0,6239; ilk 20 kayıtta ortaklık yok. Yaş gruplarında TPR farkları gözlenmiştir. HGB açıklanabilirlik analizinde NumOfProducts ve Age öne çıkmıştır. Bulgular nedensellik veya gerçek dünyada adillik garantisi değildir. NumOfProducts ölçüm zamanı bilinmediğinden olası zamansal sızıntı adayıdır. Önceki SHA-256 kaydı olmadığından Proje 1 ile dosya özeti eşitliği doğrulanamamıştır.
+**Bölüm bulguları:**
+- Kümeleme: k=2, ARI 0,9914 ve siluet 0,1457; kararlılık yüksek, ayrışma sınırlıdır.
+- Aykırı gözlem: IF–LOF Spearman 0,6239; ilk 20 kayıtta ortaklık yoktur. Aykırı kayıtların çıkarılması belirgin başarım katkısı göstermemiştir.
+- Alt grup analizi: Yaş gruplarında TPR %11,0–80,3 arasında değişmektedir.
+- Ek paket 1: Küme bilgisi eklenmesi belirgin katkı sağlamamış, ayrı küme modelleri daha düşük AUC vermiştir.
+- Ek paket 2: HGB permütasyon öneminde NumOfProducts ve Age öne çıkmıştır.
 
-### Katkı ve video sırası (teyit bekliyor)
+**Sınırlılıklar:**
+- NumOfProducts ölçüm zamanı bilinmediğinden olası zamansal sızıntı adayıdır.
+- Dış ve zamansal doğrulama yoktur; sonuçlar nedensellik veya operasyonel adillik garantisi değildir.
+- Veri lisansı kesinleştirilmemiştir.
 
-| Üye | Önerilen sorumluluk | Planlanan video bölümü |
+### Proje 1 (vize)
+
+- **Baseline:** ROC AUC 0,500 ± 0,000.
+- **En iyi seçilen model:** HistGradientBoosting, ROC AUC 0,859 ± 0,009.
+- **Sızıntı deneyi:** Yanlış kurulum 0,898 ± 0,006; doğru kurulum 0,775 ± 0,012. Sızıntı başarımı yapay olarak yükseltmiştir.
+- **Önemli bulgular:** Ayrılma oranı %20,37; Python ve Weka'da 116 hedef birliktelik kuralı eşleşmiştir.
+- [Ayrıntılı Proje 1 sonuçları](proje1/README.md).
+
+## Katkı beyanı
+
+| Üye | Planlanan Proje 2 sorumluluğu | Sunumda anlatacağı alt başlık |
 |---|---|---|
-| Murat Gülşen | 4.1; sonuç, model kartı, araştırma yönü | Ortak bölüm |
-| Halil Çankaroğlu | 1.1–1.4 (4.2) | Kümeleme |
-| Mesut İşsever | 2.1–2.3 (4.3) | Aykırı gözlem |
-| Alp Aydın Özçelik | 3.0–3.2 ve E2.0–E2.1 (4.4, 4.6) | Adillik ve açıklanabilirlik |
-| Melih Turgut | E1.1–E1.3 (4.5) | Kümeleme ve sınıflandırma |
+| Murat Gülşen | 4.1 | Proje 1 düzeltmeleri, model kartı, araştırma yönü |
+| Halil Çankaroğlu | 4.2 (1.1–1.4) | Kümeleme |
+| Mesut İşsever | 4.3 (2.1–2.3) | Aykırı gözlem |
+| Alp Aydın Özçelik | 4.4 ve 4.6 (3.0–3.2, E2.0–E2.1) | Adillik ve açıklanabilirlik |
+| Melih Turgut | 4.5 (E1.1–E1.3) | Kümeleme ve sınıflandırma |
 
-Bu tablo planlanan görev dağılımıdır. Gerçek katkılar ve commit kayıtları teslim öncesinde teyit edilmelidir.
+[Proje 1 katkı beyanı](proje1/README.md#10-katkı-beyanı-ve-sunum).
 
-**Proje 2 video bağlantısı:** [Google Drive bağlantısı eklenecek]. Her üye yaklaşık üç dakika kendi kodunu ve çıktılarını anlatacaktır. Bağlantıya sahip herkesin görüntüleme yetkisi kontrol edilmelidir.
+## Yapay zekâ beyanı
 
-**Yapay zekâ kullanımı:** ChatGPT kod taslağı, yöntem açıklamaları ve notebook düzenlemesinde kullanılmıştır. Grup üyeleri kendi katkılarını ve nihai yorumları doğrulamalıdır.
+ChatGPT; kod taslağı, yöntem açıklamaları, notebook ve README düzenlemesi ile sunum hazırlığında kullanılmıştır. [Proje 1 beyanı](proje1/README.md).
 
-## 3. Proje 1 — Vize arşivi
+## Kaynaklar
 
-[Proje 1 ayrıntılı README, sonuçlar, kaynaklar ve sunum](./proje1/README.md).
+- [Veri kümesi – Kaggle](https://www.kaggle.com/datasets/aakash50897/churn-modellingcsv)
+- Ben-Hur, Elisseeff ve Guyon (2002). A stability based method for discovering structure in clustered data. PSB.
+- Liu, Ting ve Zhou (2008). Isolation forest. ICDM.
+- Mehrabi vd. (2021). A survey on bias and fairness in machine learning. ACM Computing Surveys.
+- Kaufman vd. (2012). Leakage in data mining. ACM TKDD.
+- BIL545 Proje 2 yönergesi, 8 Aralık 2026.
+- Proje 1 Grup 01 teslim defteri.
+- Breunig, M. M., Kriegel, H.-P., Ng, R. T. ve Sander, J. (2000). LOF: Identifying Density-Based Local Outliers. SIGMOD.
+- Ester, M., Kriegel, H.-P., Sander, J. ve Xu, X. (1996). A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise. KDD.
+- Friedman, J. H. (2001). Greedy Function Approximation: A Gradient Boosting Machine. Annals of Statistics, 29(5), 1189–1232.
+- [Proje 1 akademik kaynakları](proje1/README.md#12-kaynaklar).
+
+## Sunum videosu
+
+**Proje 2:** [Google Drive bağlantısı eklenecek]
