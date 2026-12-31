@@ -70,7 +70,7 @@ Aşağıdaki sonuçlar, 5 katlı ve 5 tekrarlı çapraz doğrulamadaki **ROC AUC
 | Rastgele Orman | 0,859 ± 0,008 | 0,574 | 0,688 |
 | **Gradyan Artırma (seçilen)** | **0,859 ± 0,009** | **0,594** | **0,698** |
 
-**Nihai tercih:** Gradyan Artırma (*HistGradientBoostingClassifier*). ROC AUC bakımından Rastgele Orman'a çok yakınken F1, Average Precision ve Balanced Accuracy (0,726) açısından daha iyi sonuç vermiştir. **Bu fark istatistiksel olarak kanıtlanmış bir üstünlük değildir:** 5×2cv t-testinde `p = 0,6352` (2 Kasım 2026 sıralı yeniden çalıştırma) elde edilmiştir.
+**Nihai tercih:** Gradyan Artırma (*HistGradientBoostingClassifier*). ROC AUC bakımından Rastgele Orman'a çok yakınken F1, Average Precision ve Balanced Accuracy (0,726) açısından daha iyi sonuç vermiştir. **Bu fark istatistiksel olarak kanıtlanmış bir üstünlük değildir:** 5×2cv t-testinde `p = 0,6352` elde edilmiştir.
 
 Kaydedilen `p1_hat.joblib`, **2.1 bölümündeki varsayılan parametreli** Gradyan Artırma hattıdır; 2.3'te yapılan optimizasyonun sonucu değildir. GridSearchCV için 0,8666 ve iç içe çapraz doğrulama için yaklaşık 0,866 ± 0,007 ROC AUC ayrıca raporlanmıştır.
 
@@ -83,7 +83,7 @@ Kaydedilen `p1_hat.joblib`, **2.1 bölümündeki varsayılan parametreli** Grady
 ### 5.3 Veri küpü ve birliktelik kuralları
 
 - Genel müşteri ayrılma oranı **%20,37**; ayrılma oranları yaş, ülke ve aktif üyelik durumuna göre farklılaşır.
-- FP-Growth (`mlxtend==0.25.0`, `min_support=0,02`, `max_len=4`) ile **7.927 sık öğe kümesi** bulunmuştur. Tüm genel kuralları oluşturmadan, sık öğe kümelerinin desteklerinden `Exited=Ayrildi` sonucuna yönelik **116 kural** hesaplanmıştır (`min_confidence=0,30`). Eski sürümde üretilen 26.657 genel kurala yeni hesaplama yönteminde ihtiyaç yoktur.
+- FP-Growth (`mlxtend==0.25.0`, `min_support=0,02`, `max_len=4`) ile **7.927 sık öğe kümesi** bulunmuştur. Tüm genel kuralları oluşturmadan, sık öğe kümelerinin desteklerinden `Exited=Ayrildi` sonucuna yönelik **116 kural** hesaplanmıştır (`min_confidence=0,30`).
 - **Weka 3.8.7 Apriori** karşılaştırmasında Python'daki **116 hedef kuralının tamamı** eşleşmiştir. Weka'da toplam **132 hedef kuralı** olup, bunların **16'sı** Python analizinin `max_len=4` sınırını aşmaktadır. Ortak kuralların hesaplanan güven ve lift değerleri uyumludur.
 - En dikkat çekici birlikteliklerden biri, **50–59 yaş, pasif üyelik ve tek ürün** grubunda yaklaşık **%86,9 güven** ve **4,264 lift** değeridir. Bu ilişkiler nedensellik göstermez.
 
@@ -115,12 +115,12 @@ Ders yönergesine uygun olarak her projenin dosyaları kendi klasöründedir:
 
 | Dosya | Açıklama |
 |---|---|
-| [`proje1/BIL545_Proje1_Grup01.ipynb`](./proje1/BIL545_Proje1_Grup01.ipynb) | Proje 1'in kodları, çalıştırma çıktıları, grafikler, okuma notları, yorumlar, Weka karşılaştırmaları ve beyanları |
+| [`proje1/BIL545_Proje1_Grup01.ipynb`](./BIL545_Proje1_Grup01.ipynb) | Proje 1'in kodları, çalıştırma çıktıları, grafikler, okuma notları, yorumlar, Weka karşılaştırmaları ve beyanları |
 | [`proje1/p1_hat.joblib`](./proje1/p1_hat.joblib) | 2.5'te oluşturulan **henüz eğitilmemiş** ön işleme + Gradyan Artırma `Pipeline`'ı; Proje 2'de ilgili veri üzerinde yeniden eğitilmek üzere |
 | [`proje1/p1_model_tum_veri.joblib`](./proje1/p1_model_tum_veri.joblib) | Aynı hattın **tüm veriyle eğitilmiş** örneği; yalnızca açıklama/inceleme amacıyla; çapraz doğrulama başarımının kanıtı veya bağımsız test modeli değildir |
 | [`proje1/p1_meta.json`](./proje1/p1_meta.json) | Tohum, özellikler, dışlanan sütunlar, seçilen model ve parametreleri, CV/OOF protokolleri, ROC AUC özeti, veri SHA-256 özeti ve çalışma sürümleri |
 | [`proje1/p1_kural_kanit.csv`](./proje1/p1_kural_kanit.csv) | 116 hedef kuralı için toplulaştırılmış müşteri sayıları, ölçütler ve hedef kapsama oranı |
-| [`proje1/alp_dogrulama.json`](./proje1/alp_dogrulama.json) | Sıralı çalıştırılan 28 kod hücresinin kontrol kaydı ve kapsamı |
+| [`proje1/alp_dogrulama.json`](./alp_dogrulama.json) | Teslim defterinin SHA-256 özeti, 26 kod hücresinin kimlikleri, süreleri ve doğrulama sonuçları |
 
 `p1_meta.json` içindeki `cv_roc_auc_ort=0.8593316162707018`, `cv_roc_auc_std=0.008677503913869976`, `seed=42` ve `sklearn_surumu=1.6.1` değerleri notebook'un 2.5 bölümünde kaydedilen bilgilerle tutarlıdır. Model dosyaları aynı bölümde `joblib.dump` aracılığıyla üretilir.
 
@@ -138,15 +138,31 @@ Ders yönergesine uygun olarak her projenin dosyaları kendi klasöründedir:
 4. `mlxtend` sürümünün **0.25.0**, veri boyutunun **10.000 × 14**, sık öğe kümesi sayısının **7.927** ve yalnızca hedef kurallarının sayısının **116** olduğunu kontrol edin. Kod hücreleri, grafikler ve açıklama bölümleri tamamlandıktan sonra notebook'u kaydedin.
 5. Proje 2 için kullanılacak model ve meta veriyi yeniden üretmek gerektiğinde 2.5 hücresinin oluşturduğu dosyalardan uygun olanları indirin. Müşteri düzeyindeki veri/OOF CSV'lerini **açık depoya** yüklemeyin.
 
-**Çalıştırma kayıtlarının kapsamı:** Önceden kaydedilmiş Colab çıktılarında Python 3.13.18, NumPy 2.1.3, pandas 2.2.3, scikit-learn 1.6.1, SciPy 1.16.3, Matplotlib 3.10.0, mlxtend 0.25.0 ve statsmodels 0.15.0 yazmaktadır. Bu bilgi eski hücre çıktılarının kaydıdır; bütün defterin güncel ortamda yeniden çalıştırıldığı anlamına gelmez.
+<a id="calistirma-notlari"></a>
 
-**2 Kasım 2026 sıralı çalıştırma:** Defterin **28 kod hücresinin tamamı**, bağımlılıkları önceden kurulmuş taze bir yerel IPython sürecinde, aynı kaynak CSV ile sırayla hatasız çalıştırıldı (169,4 saniye). Hazırlık ve Alp bölümlerindeki altı kod hücresinin çıktıları yenilendi; diğer üyelerin kaydedilmiş çıktıları korundu. Çalışma ortamı Python 3.13.9, NumPy 2.3.5, pandas 2.3.3, scikit-learn 1.6.1, SciPy 1.16.3, mlxtend 0.25.0, statsmodels 0.14.5 ve Matplotlib 3.10.6'dır. Grafik gösterimi Agg ile yapıldı. Hücre bazında durumlar, süreler ve veri dosyasının SHA-256 özeti [`alp_dogrulama.json`](./proje1/alp_dogrulama.json) dosyasındadır. Bu kayıt yerel çalıştırmanın kanıtıdır; Google Colab oturumunun veya Weka masaüstü deneylerinin yeniden çalıştırıldığı iddia edilmez. Teslim öncesi sıfırlanmış Colab oturumunda **Tümünü çalıştır** kontrolü ayrıca yapılmalıdır.
+### Çalıştırma notları
 
-- 5×2 testinde `t=-0,505`, `p=0,6352`, ortalama hata farkı `0,0016` bulundu. Eski kayıtta `p=0,8416` idi; anlamlı fark olmadığı kararı değişmedi. Beş McNemar bölmesi için Holm düzeltmesi eklendi; en küçük düzeltilmiş p-değeri `0,2637`.
-- 116 kuralın destek, güven, lift, Kulczynski ve IR değerleri müşteri maskelerinden bağımsız olarak yeniden hesaplanıp doğrulandı. Nadir kategori sıralaması ve null-invariance duyarlılık hesabı açıklandı. [`p1_kural_kanit.csv`](./proje1/p1_kural_kanit.csv) yalnızca toplulaştırılmış ölçütler ve sayılar içerir.
-- Her müşteri bir kez OOF test katında yer aldı; eğitim/test ayrılığı, olasılık aralığı ve dosya satır eşleştirmeleri kontrol edildi. Meta dosyasına ham veri özeti, model parametreleri, OOF protokolü ve çalışma sürümleri eklendi. Mevcut eğitilmiş modelin tahminleri yeniden üretilen modelle kaynak veride karşılaştırıldı; en büyük mutlak olasılık farkı **0,0** bulundu. İki mevcut model dosyası korundu.
-- Weka masaüstü deneyleri yeniden çalıştırılmadı. Kayıtlı Weka çıktısıyla 116 ortak kural yeniden eşleştirildi; güven ve lift farkı sıfır bulundu.
+**31 Aralık 2026** · [Teslim defterindeki](./BIL545_Proje1_Grup01.ipynb) 83 hücrenin 26’sı kod içeriyor. Yerel IPython oturumunda bu 26 hücrenin tamamı sırayla, 116,21 saniyede hatasız tamamlandı. Paketler önceden kurulduğu için iki kurulum komutu atlandı. [Doğrulama kaydı](./alp_dogrulama.json) hücrelerin sıfırdan başlayan dizinlerini, kimliklerini, sürelerini ve paket sürümlerini içerir. Kayıtlı çıktılar korundu. Tekrar çalıştırma yerel ortamda yapıldı. Weka masaüstü yerine defterdeki ZeroR, J48 ve Apriori çıktı metinleri kullanıldı.
 
+Defterin SHA-256 özeti `471d099aa6d16519150fd0e58dabf744f8dd6e4edd7a0a624a5088abde655b97` olarak hesaplandı. Kullandığımız CSV kopyasının özeti de [p1_meta.json](./p1_meta.json) içindeki ham veri özetiyle birebir eşleşti. Defter değişirse doğrulama kaydının da yenilenmesi gerekir.
+
+| Kontrol | Yerel sonuç |
+|---|---|
+| 2.4 · Sınıflandırma hatası | 5×2 testinde t = −0,505 ve p = 0,6352. Ortalama hata farkı +0,156 yüzde puan. En küçük Holm düzeltilmiş McNemar p-değeri 0,2637. |
+| 2.5 · Aktarım | 10.000 müşterinin her biri tam bir kez test katında yer aldı. Kimlikler, etiketler, olasılık aralığı ve model bilgileri doğrulandı. Eğitilmiş model dosyalarının baytları farklıydı. Aynı 10.000 satırda tahmin edilen ayrılma olasılıkları arasındaki en büyük mutlak fark 0,0 oldu. |
+| 3.3–3.4 · Birliktelik | 7.927 sık öğe kümesinden 116 kural elde edildi. Beş ölçüt müşteri sayımlarıyla doğrulandı. [Kural tablosu](./p1_kural_kanit.csv) bayt düzeyinde eşleşti. 116 kuralın tamamı Weka çıktısında bulundu. Güven ve lift farkları 10⁻¹²’nin altındaydı. |
+
+**Kayıtlı çıktı ile yerel tekrar arasındaki farklar.** 2.5’teki karşılaştırma, defterin 2.1 tablosuna dayanır. Rastgele Orman için kayıtlı ve yerel F1 sırasıyla 0,574 ve 0,573, dengeli doğruluk 0,711 ve 0,710 oldu. Gradyan Artırma seçimi ve 2.4’teki karar değişmedi. E1.3’te rastgele değişkenin Gini önemi 0,09255’ten 0,09238’e, permütasyon önemi 0,00161’den 0,00170’e değişti. E2.2’de gömülü yöntemin üç gürültü değişkenini seçme oranları kayıtlı çıktıda %93, %100 ve %85, yerel tekrarda %95, %100 ve %84 oldu.
+
+**Ortam uyarıları.** Matplotlib’in Agg arka ucu grafik penceresi açmadı. E1.3’te joblib, bir işçi sürecinin durduğunu bildirdi. Beş kat da tamamlandı. Tek işçiyle ayrıca tekrarlanan E1.3 aynı yuvarlanmış değerleri verdi.
+
+<details>
+<summary>Önceki sürümlerin çalıştırma geçmişi</summary>
+
+- **1 Kasım 2026.** 2.4’te önceki t = −0,211 ve p = 0,8416 değerleri, hedefli tekrarda t = −0,505 ve p = 0,6352 oldu. İki sonuç da %5 düzeyinde aynı kararı verdi. 3.3’te 26.657 genel kuralı üretip süzmek yerine, sık öğe kümelerinden doğrudan 116 hedef kuralı hesaplanmaya başlandı.
+- **2 Kasım 2026.** [Önceki doğrulama kaydı](https://github.com/gulsenmurat/proje1/blob/7229eaed175303870ad109bd8cc19394658b840d/proje1/alp_dogrulama.json) o tarihteki 28 kod hücreli sürüme aittir. O sürümün 169,4 saniyelik süresi ve hücre dizinleri güncel defter için kullanılmadı.
+
+</details>
 
 **Weka:** Weka 3.8.7 ile ZeroR, J48 ve Apriori karşılaştırmaları ayrıca yapılmıştır. Notebook'ta Weka'nın gerçek çıktı metinleri bulunmaktadır; Colab'da **Tümünü çalıştır** komutu Weka masaüstü uygulamasındaki deneyleri yeniden çalıştırmaz.
 
@@ -205,6 +221,7 @@ Videoda her üye, yukarıdaki tabloda belirtilen slaytları kendisi anlatmaktad�
 - **Codex (OpenAI), 2 Kasım 2026:** Alp'in aynı bölümlerindeki hesapların izlenebilirliğinin geliştirilmesi, tüm kod hücrelerinin yerel ortamda sıralı çalıştırılması, kullanıcı tarafından hazırlanan sunumun veri/kod çıktılarıyla düzeltilmesi ve Word dönüşümünde kullanıldı.
 - **Codex (OpenAI), son sunum dağılımı güncellemesi:** Slayt 11–14 için 3.1–3.4 bulgularının derlenmesinde, ham CSV'den toplulaştırılmış küp ve profil sayımlarının yeniden kontrolünde, Weka eşleşmelerinin doğrulanmasında ve Word konuşma/soru-cevap metninin hazırlanmasında kullanıldı. Mevcut kod/analiz sahiplikleri korundu.
 - **Claude (Anthropic), Mesut İşsever, 26 Kasım 2026:** 2.1–2.3 ve E1.3 bölümlerinin ders yönergesine göre gözden geçirilmesinde, bu bölümlerin yorum taslaklarında, E1.3 hücresindeki küçük bir kod düzeltmesinde, defterin yerel ortamda doğrulama amacıyla çalıştırılmasında ve sunum konuşma notlarının taslağında kullanıldı. Bu bölümlerin analiz kodu ve sonuçları değişmedi; kayıtlı çıktılar korundu. Taslaklar grup üyesi tarafından kontrol edilip düzenlendi.
+- **Codex (OpenAI), 31 Aralık 2026.** 2.4 ve 2.5 yorumlarının bulgularla başlayacak biçimde düzenlenmesinde, çalıştırma geçmişinin ayrı bir notta toplanmasında ve teslim defterinin yerel doğrulamasında kullanıldı.
 
 ## 12. Kaynaklar
 

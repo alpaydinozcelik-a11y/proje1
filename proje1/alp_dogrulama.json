@@ -1,17 +1,12 @@
 {
-  "date": "2026-11-02",
-  "dataset_source": "https://www.kaggle.com/datasets/aakash50897/churn-modellingcsv",
+  "date": "2026-12-31",
+  "notebook": "proje1/BIL545_Proje1_Grup01.ipynb",
+  "notebook_sha256": "471d099aa6d16519150fd0e58dabf744f8dd6e4edd7a0a624a5088abde655b97",
+  "cell_count": 83,
+  "code_cell_count": 26,
+  "index_base": 0,
   "dataset_sha256": "3996cd1fa372e0db0cd9c0ebac35bbd4e8e3c65fb942bb010c826e7b1eeef0a0",
-  "shape": [
-    10000,
-    14
-  ],
-  "rule_count": 116,
-  "frequent_itemsets": 7927,
-  "tests": {
-    "t_5x2": -0.5046901774772099,
-    "p_5x2": 0.6352270093561065
-  },
+  "python_version": "3.13.9",
   "versions": {
     "numpy": "2.3.5",
     "pandas": "2.3.3",
@@ -20,9 +15,82 @@
     "mlxtend": "0.25.0",
     "statsmodels": "0.14.5",
     "matplotlib": "3.10.6",
-    "joblib": "1.5.2"
+    "joblib": "1.5.2",
+    "IPython": "9.7.0",
+    "nbformat": "5.10.4"
   },
-  "python_version": "3.13.9",
+  "shape": [
+    10000,
+    14
+  ],
+  "comparison": {
+    "Rastgele orman": {
+      "roc_auc": 0.8586766958507549,
+      "avg_precision": 0.6879532008972538,
+      "f1": 0.5730238484697735,
+      "balanced_acc": 0.7103962902461126,
+      "accuracy": 0.8625200000000001
+    },
+    "Gradyan artırma": {
+      "roc_auc": 0.8593316162707018,
+      "avg_precision": 0.6978731751051583,
+      "f1": 0.593896418322755,
+      "balanced_acc": 0.7262310963897286,
+      "accuracy": 0.86138
+    }
+  },
+  "tests": {
+    "t_5x2": -0.5046901774772099,
+    "p_5x2": 0.6352270093561065,
+    "mean_error_difference_A_minus_B": 0.0015600000000000058,
+    "A": "Gradyan artırma",
+    "B": "Rastgele orman",
+    "paired_differences": [
+      -0.0020000000000000018,
+      -0.0011999999999999789,
+      0.005400000000000071,
+      0.0045999999999999375,
+      -0.0021999999999999797,
+      0.0047999999999999154,
+      -0.0011999999999999789,
+      0.006400000000000072,
+      -0.0030000000000000027,
+      0.0040000000000000036
+    ]
+  },
+  "mcnemar_p_values": [
+    0.40737768305675337,
+    0.05274632203096378,
+    0.21049770005533391,
+    0.9266523854568796,
+    0.7768140041554821
+  ],
+  "mcnemar_holm_p_values": [
+    1.0,
+    0.2637316101548189,
+    0.8419908002213357,
+    1.0,
+    1.0
+  ],
+  "transfer": {
+    "oof_rows": 10000,
+    "oof_coverage_once": true,
+    "oof_min": 0.000744241849952304,
+    "oof_max": 0.9993528069670897,
+    "oof_ids_and_labels_aligned": true,
+    "disjoint_train_test_folds": true,
+    "meta_matches_repository": true
+  },
+  "rule_count": 116,
+  "frequent_itemsets": 7927,
+  "weka": {
+    "target_rules": 132,
+    "matched": 116,
+    "only_weka": 16,
+    "max_abs_confidence_difference": 1.1102230246251565e-16,
+    "max_abs_lift_difference": 8.881784197001252e-16
+  },
+  "execution_seconds": 116.21,
   "executed_cell_indices": [
     3,
     5,
@@ -32,209 +100,220 @@
     15,
     18,
     21,
-    22,
-    25,
-    28,
-    32,
-    33,
-    36,
-    39,
-    42,
-    45,
-    49,
-    52,
-    55,
-    56,
-    59,
-    63,
-    66,
-    69,
-    73,
-    76,
-    79
+    24,
+    27,
+    31,
+    34,
+    37,
+    40,
+    43,
+    47,
+    50,
+    53,
+    54,
+    57,
+    61,
+    64,
+    67,
+    71,
+    74,
+    77
   ],
   "all_code_cells_passed": true,
-  "code_cell_count": 28,
-  "execution_seconds": 169.4,
-  "scope": "All code cells executed sequentially in a fresh local IPython process with preinstalled pinned dependencies; pip installation preprovisioned. Saved Weka outputs parsed, Weka desktop experiments not rerun. Only Alp section and setup outputs replaced; collaborator outputs preserved. Not a Google Colab execution.",
-  "existing_fitted_model_max_probability_difference_on_source_data": 0,
-  "mcnemar_p_values": [
-    0.40737768305675337,
-    0.05274632203096378,
-    0.21049770005533391,
-    0.9266523854568796,
-    0.7768140041554821
-  ],
-  "mcnemar_holm_p_values": [
-    1,
-    0.2637316101548189,
-    0.8419908002213357,
-    1,
-    1
-  ],
+  "notebook_git_blob_sha": "9e87b9a6b1d6965b85c85b8b8a3328c2a1b6f27f",
+  "scope": "Teslim dosyasının 26 kod hücresi yeni bir yerel IPython sürecinde sırayla yürütüldü. Paketler önceden hazırlandığı için ilk hücredeki iki !pip install satırı atlandı. Defterdeki mevcut kodlar ve kayıtlı çıktılar korundu. Hücre dizinleri sıfırdan başlar ve metin hücrelerini de sayar. Colab ve Weka masaüstü çalıştırılmadı. Karşılaştırmalar, defterdeki Weka çıktı metinlerini kullanır.",
+  "dependency_installation_note": "mlxtend 0.25.0 paketinin bildirdiği scikit-learn >= 1.8.0 bağımlılığına karşın projede kullanılan 1.6.1 sürümü korundu. Yalnızca defterde kullanılan işlevler sınandı.",
+  "dataset_source": "https://www.kaggle.com/datasets/aakash50897/churn-modellingcsv",
+  "validation_input": {
+    "mirror": "https://github.com/krishnaik06/Complete-Deep-Learning/blob/ed1fc41442318bd67372a3d43b779dc790b0f69b/ANN/Churn_Modelling.csv",
+    "sha256_matches_p1_meta": true
+  },
+  "rule_checks": {
+    "independent_mask_counts": 116,
+    "metrics": [
+      "support",
+      "confidence",
+      "lift",
+      "kulc",
+      "IR"
+    ],
+    "p1_kural_kanit_csv_identical_bytes": true
+  },
   "customer_level_files_published": false,
+  "existing_fitted_model_max_probability_difference_on_source_data": 0.0,
+  "fitted_model_identical_bytes": false,
+  "unfitted_pipeline_identical_bytes": true,
+  "probabilities_compared": 10000,
+  "e13_serial_recheck": {
+    "joblib_jobs": 1,
+    "folds": 5,
+    "worker_warning": false,
+    "gini": 0.09237757767695057,
+    "perm": 0.0017020023021506667,
+    "finite": true
+  },
+  "warnings": [
+    "Agg etkileşimsiz olduğu için plt.show() grafik penceresi açmadı.",
+    "E1.3 sırasında joblib işçi süreci uyarısı sayısı 2. Beş kat tamamlandı. Tek işçiyle ek kontrol aynı yuvarlanmış değerleri verdi."
+  ],
+  "saved_vs_local": "Kayıtlı çıktılar tümüyle özdeş değildir. 2.1, E1.3 ve E2.2 için gözlenen küçük farklar README.md içindeki Çalıştırma notları bölümünde verilmiştir. 2.4 ve 2.5 için istatistiksel karar ve model seçimi değişmedi.",
+  "previous_record": "https://github.com/gulsenmurat/proje1/blob/7229eaed175303870ad109bd8cc19394658b840d/proje1/alp_dogrulama.json",
   "cell_results": [
     {
       "cell_index": 3,
-      "seconds": 1.44,
+      "cell_id": "460d05eb",
+      "seconds": 0.768,
       "status": "passed"
     },
     {
       "cell_index": 5,
-      "seconds": 0.02,
+      "cell_id": "0308c243",
+      "seconds": 0.013,
       "status": "passed"
     },
     {
       "cell_index": 6,
-      "seconds": 2.66,
+      "cell_id": "17cae131",
+      "seconds": 0.107,
       "status": "passed"
     },
     {
       "cell_index": 9,
-      "seconds": 0,
+      "cell_id": "4236a8af",
+      "seconds": 0.001,
       "status": "passed"
     },
     {
       "cell_index": 12,
-      "seconds": 0.2,
+      "cell_id": "6bb5ce97",
+      "seconds": 0.085,
       "status": "passed"
     },
     {
       "cell_index": 15,
-      "seconds": 3.65,
+      "cell_id": "caf08d4e",
+      "seconds": 1.938,
       "status": "passed"
     },
     {
       "cell_index": 18,
-      "seconds": 1.79,
+      "cell_id": "8aec553b",
+      "seconds": 1.931,
       "status": "passed"
     },
     {
       "cell_index": 21,
-      "seconds": 9.55,
+      "cell_id": "bf10086c",
+      "seconds": 17.085,
       "status": "passed"
     },
     {
-      "cell_index": 22,
-      "seconds": 0,
+      "cell_index": 24,
+      "cell_id": "980d6632",
+      "seconds": 0.366,
       "status": "passed"
     },
     {
-      "cell_index": 25,
-      "seconds": 0.38,
+      "cell_index": 27,
+      "cell_id": "86fbe565",
+      "seconds": 0.341,
       "status": "passed"
     },
     {
-      "cell_index": 28,
-      "seconds": 0.22,
-      "status": "passed"
-    },
-    {
-      "cell_index": 32,
-      "seconds": 15.42,
-      "status": "passed"
-    },
-    {
-      "cell_index": 33,
-      "seconds": 0,
-      "status": "passed"
-    },
-    {
-      "cell_index": 36,
-      "seconds": 0.02,
-      "status": "passed"
-    },
-    {
-      "cell_index": 39,
-      "seconds": 22.38,
-      "status": "passed"
-    },
-    {
-      "cell_index": 42,
-      "seconds": 9.8,
-      "status": "passed"
-    },
-    {
-      "cell_index": 45,
-      "seconds": 0.88,
-      "status": "passed"
-    },
-    {
-      "cell_index": 49,
-      "seconds": 0.1,
-      "status": "passed"
-    },
-    {
-      "cell_index": 52,
-      "seconds": 0.03,
-      "status": "passed"
-    },
-    {
-      "cell_index": 55,
-      "seconds": 2.08,
-      "status": "passed"
-    },
-    {
-      "cell_index": 56,
-      "seconds": 0.04,
-      "status": "passed"
-    },
-    {
-      "cell_index": 59,
-      "seconds": 0.04,
-      "status": "passed"
-    },
-    {
-      "cell_index": 63,
-      "seconds": 2.87,
-      "status": "passed"
-    },
-    {
-      "cell_index": 66,
-      "seconds": 6.45,
-      "status": "passed"
-    },
-    {
-      "cell_index": 69,
+      "cell_index": 31,
+      "cell_id": "4bc637af",
       "seconds": 15.47,
       "status": "passed"
     },
     {
-      "cell_index": 73,
-      "seconds": 17.32,
+      "cell_index": 34,
+      "cell_id": "dc403481",
+      "seconds": 0.011,
       "status": "passed"
     },
     {
-      "cell_index": 76,
-      "seconds": 56.59,
+      "cell_index": 37,
+      "cell_id": "01bedd14",
+      "seconds": 12.829,
       "status": "passed"
     },
     {
-      "cell_index": 79,
-      "seconds": 0,
+      "cell_index": 40,
+      "cell_id": "de112b4d",
+      "seconds": 6.029,
+      "status": "passed"
+    },
+    {
+      "cell_index": 43,
+      "cell_id": "ef7c24c2",
+      "seconds": 0.779,
+      "status": "passed"
+    },
+    {
+      "cell_index": 47,
+      "cell_id": "92ba8a5d",
+      "seconds": 0.075,
+      "status": "passed"
+    },
+    {
+      "cell_index": 50,
+      "cell_id": "bb690b2f",
+      "seconds": 0.027,
+      "status": "passed"
+    },
+    {
+      "cell_index": 53,
+      "cell_id": "35f8172e",
+      "seconds": 2.152,
+      "status": "passed"
+    },
+    {
+      "cell_index": 54,
+      "cell_id": "ST8FlOaKoMfy",
+      "seconds": 0.036,
+      "status": "passed"
+    },
+    {
+      "cell_index": 57,
+      "cell_id": "a86b7bfc",
+      "seconds": 0.037,
+      "status": "passed"
+    },
+    {
+      "cell_index": 61,
+      "cell_id": "886a28c1",
+      "seconds": 1.392,
+      "status": "passed"
+    },
+    {
+      "cell_index": 64,
+      "cell_id": "5e13eea5",
+      "seconds": 4.632,
+      "status": "passed"
+    },
+    {
+      "cell_index": 67,
+      "cell_id": "60845880",
+      "seconds": 10.447,
+      "status": "passed"
+    },
+    {
+      "cell_index": 71,
+      "cell_id": "bcc56a2f",
+      "seconds": 9.261,
+      "status": "passed"
+    },
+    {
+      "cell_index": 74,
+      "cell_id": "7a14bc7c",
+      "seconds": 30.381,
+      "status": "passed"
+    },
+    {
+      "cell_index": 77,
+      "cell_id": "12ef3b19",
+      "seconds": 0.003,
       "status": "passed"
     }
-  ],
-  "dependency_installation_note": "Pinned scientific packages; mlxtend 0.25.0 installed with --no-deps because its package metadata requires sklearn>=1.8.0 while stored models use sklearn 1.6.1. The used FP-Growth function passed; full mlxtend API compatibility is not claimed. Notebook installation commands were not executed inside the validation process (dependencies preprovisioned).",
-  "presentation_update": {
-    "slide_numbers": [
-      11,
-      12,
-      13,
-      14
-    ],
-    "code_sections": [
-      "3.1",
-      "3.2",
-      "3.3",
-      "3.4"
-    ],
-    "verified_cube_cells": 30,
-    "verified_raw_profiles": 3,
-    "matched_weka_target_rules": 116,
-    "notebook_computational_cells_unchanged": true,
-    "scope": "Same raw CSV SHA-256 verified; aggregate counts regenerated with Python standard library; saved Weka output parsed, desktop not rerun. Four-slide individual section, not the full 20-slide group deck.",
-    "presentation_files_status": "Sunum dosyaları, toplulaştırılmış sunum kanıtı ve yeniden üretim betiği 26 Kasım 2026 tarihinde proje1/sunum klasörüyle birlikte depodan kaldırıldı. Bu bölüm 2 Kasım 2026 tarihli doğrulamanın tarihsel kaydıdır; ilgili dosyaların güncel depoda bulunduğu anlamına gelmez."
-  }
+  ]
 }
-
